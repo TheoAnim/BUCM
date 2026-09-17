@@ -89,7 +89,7 @@ urc_two_mcmc_naive <- function(
   parameters_poisson <- c(
     "lambda1",
     "lambda2",
-    "rate_ratio",
+    "rates_ratio",
     "loglik"
   )
 
