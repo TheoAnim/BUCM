@@ -20,6 +20,6 @@ model {
   lambda2 ~ prior_lambda2
 
   # --- Rate ratio ---
-  rate_ratio <- lambda1 / lambda2
+  rates_ratio <- lambda1 / lambda2
 
 }

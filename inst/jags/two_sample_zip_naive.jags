@@ -29,6 +29,6 @@ model {
   pi2 ~ prior_pi2
 
   # --- Rate ratio ---
-  rate_ratio <- lambda1 / lambda2
+  rates_ratio <- lambda1 / lambda2
 
 }
