@@ -375,7 +375,8 @@ urc_acf <- function(
       purrr::map_dfr(
         chains,
         function(chain_number) {
-          values <- sims[,
+          values <- sims[
+            ,
             chain_number,
             parameter_name
           ]

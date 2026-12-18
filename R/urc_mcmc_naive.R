@@ -17,7 +17,7 @@
 #' value of a model-selection criterion, the Poisson model is selected as the
 #' preferred model; otherwise, the model with the minimum value of the
 #' criterion is selected. Applied separately to DIC, WAIC, and PSIS-LOO. Default is 2.
-#' 
+#'
 #' @param prior_lambda A prior distribution for the Poisson or ZIP rate parameter \code{lambda}.
 #'
 #' @param prior_pi A prior distribution for the zero-inflation probability \code{pi} (ZIP only).
@@ -53,20 +53,19 @@
 #'
 #' @export
 urc_mcmc_naive <- function(
-    x,
-    thresh = 2,
-    prior_lambda = "dgamma(0.1, 0.1)",
-    prior_c = "dgamma(0.1, 0.1)",
-    prior_pi = "dbeta(1, 1)",
-    n_iter = 8000,
-    n_chains = 2,
-    n_burnin = n_iter / 2,
-    seed = 123,
-    inits = NULL,
-    parallel = FALSE,
-    workers = NULL
+  x,
+  thresh = 2,
+  prior_lambda = "dgamma(0.1, 0.1)",
+  prior_c = "dgamma(0.1, 0.1)",
+  prior_pi = "dbeta(1, 1)",
+  n_iter = 8000,
+  n_chains = 2,
+  n_burnin = n_iter / 2,
+  seed = 123,
+  inits = NULL,
+  parallel = FALSE,
+  workers = NULL
 ) {
-
   # -------------------------------------------------------------------
   # Input validation
   # -------------------------------------------------------------------
@@ -86,7 +85,7 @@ urc_mcmc_naive <- function(
   }
 
   if (n_iter <= 0 || n_chains <= 0 || n_burnin < 0 ||
-      n_burnin >= n_iter) {
+    n_burnin >= n_iter) {
     stop(
       "`n_iter`, `n_chains`, and `n_burnin` must have valid values.",
       call. = FALSE
@@ -117,7 +116,6 @@ urc_mcmc_naive <- function(
   # -------------------------------------------------------------------
 
   if (parallel) {
-
     old_plan <- future::plan()
 
     on.exit(
@@ -150,7 +148,6 @@ urc_mcmc_naive <- function(
   # -------------------------------------------------------------------
 
   fit_model <- function(model_name, spec, model_seed) {
-
     data <- x
     data$n_obs <- length(data$yobs)
 
@@ -223,7 +220,6 @@ urc_mcmc_naive <- function(
   model_seeds <- seed + seq_along(model_names) - 1
 
   if (parallel) {
-
     models <- furrr::future_map2(
       model_names,
       model_seeds,
@@ -236,9 +232,7 @@ urc_mcmc_naive <- function(
         seed = seed
       )
     )
-
   } else {
-
     models <- purrr::map2(
       model_names,
       model_seeds,
@@ -262,7 +256,8 @@ urc_mcmc_naive <- function(
       models,
       function(model) model$BUGSoutput$DIC,
       numeric(1)
-    ))
+    )
+  )
 
   waics <- waic_comparison(models)
 

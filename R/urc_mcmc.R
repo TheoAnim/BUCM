@@ -18,13 +18,18 @@
 #'     \item{yval}{A numeric vector of validated counts corresponding to
 #'     \code{ystar}.}
 #'   }
-#' 
+#'   When validation data are absent, omit both \code{ystar} and \code{yval}
+#'   or set both to \code{NULL}. Empty vectors and pairs with both values
+#'   \code{NA} are also treated as absent. Complete zero-count pairs are
+#'   retained. Partially observed pairs are rejected. Absent validation records
+#'   are omitted from the JAGS model and from WAIC and PSIS-LOO scoring.
+#'
 #' @param thresh Numeric. The threshold used for the parsimony rule. If the
 #' underreported Poisson model is within \code{thresh} units of the minimum
 #' value of a model-selection criterion, the Poisson model is selected as the
 #' preferred model; otherwise, the model with the minimum value of the
 #' criterion is selected. Applied separately to DIC, WAIC, and PSIS-LOO. Default is 2.
-#' 
+#'
 #' @param prior_lambda A prior distribution for the Poisson or ZIP rate parameter \code{lambda}.
 #'
 #' @param prior_p A prior distribution for the reporting probability \code{p}.
@@ -59,7 +64,7 @@
 #'   \item{waic_best}{The parsimonous or the model with the lowest WAIC}
 #'   \item{loo_best}{The parsimonous or the model with the lowest PSIS-LOO}
 #' }
-#'\code{vignette("vignette", package = "BUCM")}.
+#' \code{vignette("vignette", package = "BUCM")}.
 #' @export
 
 urc_mcmc <- function(x,
@@ -76,17 +81,8 @@ urc_mcmc <- function(x,
                      parallel = FALSE,
                      quiet = TRUE,
                      ...) {
-
   # ---Input Validation ---
-  if (!is.list(x) || !all(c("yobs", "ystar", "yval") %in% names(x))) {
-    stop("Argument 'x' must be a named list containing 'yobs', 'ystar', and 'yval'")
-  }
-
-  # Logic check to prevent JAGS Inconsistent Node errors
-  # yval (confirmed counts) cannot be greater than ystar (total true counts)
-  if (any(x$yval > x$ystar, na.rm = TRUE)) {
-    stop("Logical error: 'yval' cannot be greater than 'ystar' in validation data.")
-  }
+  prepared <- prepare_validation_data(x, two_sample = FALSE)
 
   # Check parallel plan
   if (parallel && inherits(future::plan(), "sequential")) {
@@ -95,7 +91,7 @@ urc_mcmc <- function(x,
 
   # ---Setup Paths and Parameters ---
   model_filenames <- c("underreported_poisson.jags", "underreported_zip.jags", "underreported_nb.jags")
-  model_paths <- purrr::map_chr(model_filenames, ~{
+  model_paths <- purrr::map_chr(model_filenames, ~ {
     path <- system.file("jags", .x, package = "BUCM")
     if (path == "") stop(paste("JAGS file not found:", .x))
     path
@@ -109,11 +105,11 @@ urc_mcmc <- function(x,
 
   # ---Internal Fit Function ---
   fit_model <- function(file_path, parameters) {
-    data_list <- x
-    data_list$n_obs <- length(data_list$yobs)
-    data_list$n_valdata <- length(data_list$ystar)
-
-    lines <- readLines(file_path)
+    data_list <- prepared$data
+    lines <- configure_validation_model(
+      readLines(file_path), prepared$present,
+      two_sample = FALSE
+    )
 
     # Priors by User
     if (grepl("nb", file_path)) {
@@ -144,7 +140,9 @@ urc_mcmc <- function(x,
     # Merges user ... into defaults; user choices override defaults
     final_args <- utils::modifyList(jags_args, list(...))
 
-    do.call(R2jags::jags, final_args)
+    fit <- do.call(R2jags::jags, final_args)
+    check_loglik_columns(fit, prepared$n_scored)
+    fit
   }
 
   # ---Execution ---

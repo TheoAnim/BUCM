@@ -158,34 +158,32 @@
 #'   )
 #' }
 urc_trace <- function(
-    model,
-    parameters = NULL,
-    exclude = NULL,
-    deviance = FALSE,
-    chains = NULL,
-    labels = NULL,
-    palette = NULL,
-    alpha = 0.6,
-    x_label = "Iteration",
-    y_label = "Value",
-    title = NULL,
-    subtitle = NULL,
-    caption = NULL,
-    scales = "free",
-    ncol = NULL,
-    nrow = NULL,
-    line_args = list(),
-    theme = ggplot2::theme_minimal(),
-    theme_args = list(),
-    ...
+  model,
+  parameters = NULL,
+  exclude = NULL,
+  deviance = FALSE,
+  chains = NULL,
+  labels = NULL,
+  palette = NULL,
+  alpha = 0.6,
+  x_label = "Iteration",
+  y_label = "Value",
+  title = NULL,
+  subtitle = NULL,
+  caption = NULL,
+  scales = "free",
+  ncol = NULL,
+  nrow = NULL,
+  line_args = list(),
+  theme = ggplot2::theme_minimal(),
+  theme_args = list(),
+  ...
 ) {
-
   # -------------------------------------------------------------------
   # Check model object
   # -------------------------------------------------------------------
 
   if (is.null(model$BUGSoutput$sims.array)) {
-
     stop(
       "`model` does not contain a valid BUGS posterior sample array.",
       call. = FALSE
@@ -199,7 +197,6 @@ urc_trace <- function(
   # -------------------------------------------------------------------
 
   if (length(dim(sims)) != 3) {
-
     stop(
       "`model$BUGSoutput$sims.array` must be a three-dimensional array.",
       call. = FALSE
@@ -215,11 +212,10 @@ urc_trace <- function(
   # -------------------------------------------------------------------
 
   if (!is.numeric(alpha) ||
-      length(alpha) != 1 ||
-      is.na(alpha) ||
-      alpha < 0 ||
-      alpha > 1) {
-
+    length(alpha) != 1 ||
+    is.na(alpha) ||
+    alpha < 0 ||
+    alpha > 1) {
     stop(
       "`alpha` must be a single numeric value between 0 and 1.",
       call. = FALSE
@@ -231,13 +227,11 @@ urc_trace <- function(
   # -------------------------------------------------------------------
 
   if (!is.null(chains)) {
-
     if (!is.numeric(chains) ||
-        any(is.na(chains)) ||
-        any(chains < 1) ||
-        any(chains > n_chains) ||
-        any(chains != as.integer(chains))) {
-
+      any(is.na(chains)) ||
+      any(chains < 1) ||
+      any(chains > n_chains) ||
+      any(chains != as.integer(chains))) {
       stop(
         "`chains` must contain valid chain numbers.",
         call. = FALSE
@@ -245,9 +239,7 @@ urc_trace <- function(
     }
 
     chains <- as.integer(chains)
-
   } else {
-
     chains <- seq_len(n_chains)
   }
 
@@ -259,14 +251,13 @@ urc_trace <- function(
   # -------------------------------------------------------------------
 
   if (!is.character(scales) ||
-      length(scales) != 1 ||
-      !scales %in% c(
-        "fixed",
-        "free",
-        "free_x",
-        "free_y"
-      )) {
-
+    length(scales) != 1 ||
+    !scales %in% c(
+      "fixed",
+      "free",
+      "free_x",
+      "free_y"
+    )) {
     stop(
       paste0(
         "`scales` must be one of: ",
@@ -281,11 +272,9 @@ urc_trace <- function(
   # -------------------------------------------------------------------
 
   if (!is.null(labels)) {
-
     if (!is.character(labels) ||
-        is.null(names(labels)) ||
-        any(names(labels) == "")) {
-
+      is.null(names(labels)) ||
+      any(names(labels) == "")) {
       stop(
         "`labels` must be a named character vector.",
         call. = FALSE
@@ -298,27 +287,23 @@ urc_trace <- function(
   # -------------------------------------------------------------------
 
   if (!is.null(palette)) {
-
     if (!is.character(palette) ||
-        length(palette) == 0) {
-
+      length(palette) == 0) {
       stop(
         "`palette` must be a non-empty character vector.",
         call. = FALSE
       )
     }
-
   } else {
-
     # Okabe-Ito colorblind-safe palette
     palette <- c(
-      "#0072B2",  # blue
-      "#D55E00",  # vermilion
-      "#009E73",  # bluish green
-      "#E69F00",  # orange
-      "#CC79A7",  # reddish purple
-      "#56B4E9",  # sky blue
-      "#000000"   # black
+      "#0072B2", # blue
+      "#D55E00", # vermilion
+      "#009E73", # bluish green
+      "#E69F00", # orange
+      "#CC79A7", # reddish purple
+      "#56B4E9", # sky blue
+      "#000000" # black
     )
   }
 
@@ -327,7 +312,6 @@ urc_trace <- function(
   # -------------------------------------------------------------------
 
   if (!is.list(line_args)) {
-
     stop(
       "`line_args` must be a list.",
       call. = FALSE
@@ -339,7 +323,6 @@ urc_trace <- function(
   # -------------------------------------------------------------------
 
   if (!is.list(theme_args)) {
-
     stop(
       "`theme_args` must be a list.",
       call. = FALSE
@@ -373,7 +356,6 @@ urc_trace <- function(
   # -------------------------------------------------------------------
 
   if (!deviance) {
-
     parameter_df <- parameter_df |>
       dplyr::filter(
         base_parameter != "deviance"
@@ -385,9 +367,7 @@ urc_trace <- function(
   # -------------------------------------------------------------------
 
   if (!is.null(parameters)) {
-
     if (!is.character(parameters)) {
-
       stop(
         "`parameters` must be a character vector or NULL.",
         call. = FALSE
@@ -411,7 +391,6 @@ urc_trace <- function(
     )
 
     if (length(missing_parameters) > 0) {
-
       warning(
         "The following parameters were not found: ",
         paste(
@@ -434,9 +413,7 @@ urc_trace <- function(
   # -------------------------------------------------------------------
 
   if (!is.null(exclude)) {
-
     if (!is.character(exclude)) {
-
       stop(
         "`exclude` must be a character vector or NULL.",
         call. = FALSE
@@ -457,7 +434,6 @@ urc_trace <- function(
   # -------------------------------------------------------------------
 
   if (nrow(parameter_df) == 0) {
-
     stop(
       "No posterior samples available for the selected parameters.",
       call. = FALSE
@@ -473,7 +449,6 @@ urc_trace <- function(
   trace_data <- purrr::map_dfr(
     chains,
     function(chain_number) {
-
       df <- as.data.frame(
         sims[
           ,
@@ -584,7 +559,7 @@ urc_trace <- function(
   ) +
     line_layer +
     ggplot2::facet_wrap(
-      ~ parameter_label,
+      ~parameter_label,
       scales = scales,
       ncol = ncol,
       nrow = nrow
@@ -607,7 +582,6 @@ urc_trace <- function(
   # -------------------------------------------------------------------
 
   if (length(theme_args) > 0) {
-
     p <- p +
       do.call(
         ggplot2::theme,
@@ -622,7 +596,6 @@ urc_trace <- function(
   additional_layers <- list(...)
 
   if (length(additional_layers) > 0) {
-
     for (layer in additional_layers) {
       p <- p + layer
     }

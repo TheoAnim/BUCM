@@ -24,10 +24,16 @@ urc_two_mcmc(
 )
 }
 \arguments{
-\item{x}{A named list containing the data for JAGS models. Must include:
-\code{yobs1}, \code{yobs2} (observed counts subject to underreporting),
-\code{ystar1}, \code{ystar2} (true counts for validation),
-\code{yval1}, \code{yval2} (validation observed counts)}
+\item{x}{A named list containing \code{yobs1} and \code{yobs2}
+(observed counts subject to underreporting). For each group, optionally
+supply paired true and reported validation counts as \code{ystar1},
+\code{yval1} or \code{ystar2}, \code{yval2}. When a group has no validation
+data, omit both components or set both to \code{NULL}. Empty vectors and
+pairs with both values \code{NA} are also treated as absent. Complete
+zero-count pairs are retained; partially observed pairs are rejected.
+Validation data may be available for either, both, or neither group.
+Absent records are omitted from the JAGS model and from WAIC and PSIS-LOO
+scoring.}
 
 \item{thresh}{Numeric. The threshold used for the parsimony rule. If the
 underreported Poisson model is within \code{thresh} units of the minimum

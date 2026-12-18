@@ -11,10 +11,16 @@
 #' the candidate models; otherwise, the model with the minimum criterion value
 #' is selected.
 #'
-#' @param x A named list containing the data for JAGS models. Must include:
-#'   \code{yobs1}, \code{yobs2} (observed counts subject to underreporting),
-#'   \code{ystar1}, \code{ystar2} (true counts for validation),
-#'   \code{yval1}, \code{yval2} (validation observed counts)
+#' @param x A named list containing \code{yobs1} and \code{yobs2}
+#'   (observed counts subject to underreporting). For each group, optionally
+#'   supply paired true and reported validation counts as \code{ystar1},
+#'   \code{yval1} or \code{ystar2}, \code{yval2}. When a group has no validation
+#'   data, omit both components or set both to \code{NULL}. Empty vectors and
+#'   pairs with both values \code{NA} are also treated as absent. Complete
+#'   zero-count pairs are retained; partially observed pairs are rejected.
+#'   Validation data may be available for either, both, or neither group.
+#'   Absent records are omitted from the JAGS model and from WAIC and PSIS-LOO
+#'   scoring.
 #'
 #' @param thresh Numeric. The threshold used for the parsimony rule. If the
 #' underreported Poisson model is within \code{thresh} units of the minimum
@@ -54,7 +60,7 @@
 #'   This enables simultaneous fitting of the Poisson, zero-inflated Poisson,
 #'   and negative binomial models across multiple workers.
 #'   If `FALSE`, the models are fitted sequentially.
-#' 
+#'
 #' @return A named list containing:
 #' \describe{
 #'   \item{models}{A named list of fitted \code{rjags} model objects.}
@@ -65,7 +71,7 @@
 #'   \item{waic_best}{The preferred model selected using the WAIC-based parsimony rule.}
 #'   \item{loo_best}{The preferred model selected using the PSIS-LOO-based parsimony rule.}
 #' }
-#' 
+#'
 #' @export
 urc_two_mcmc <- function(x,
                          thresh = 2,
@@ -83,11 +89,8 @@ urc_two_mcmc <- function(x,
                          inits = NULL,
                          seed = 123,
                          parallel = FALSE) {
-  # --- sample sizes ---
-  x$n1 <- length(x$yobs1)
-  x$n2 <- length(x$yobs2)
-  x$nv1 <- length(x$ystar1)
-  x$nv2 <- length(x$ystar2)
+  # --- observed counts and optional validation data ---
+  prepared <- prepare_validation_data(x, two_sample = TRUE)
 
   # --- parameters for each model ---
   parameters_poisson <- c("lambda1", "lambda2", "rates_ratio", "p1", "p2", "loglik")
@@ -100,7 +103,10 @@ urc_two_mcmc <- function(x,
       package = "BUCM",
       mustWork = TRUE
     )
-    lines <- readLines(file_path)
+    lines <- configure_validation_model(
+      readLines(file_path), prepared$present,
+      two_sample = TRUE
+    )
 
     # replace priors
     if (grepl("nb", file_name)) {
@@ -128,9 +134,9 @@ urc_two_mcmc <- function(x,
     on.exit(unlink(temp, force = TRUE))
     writeLines(lines, temp)
 
-    R2jags::jags(
+    fit <- R2jags::jags(
       model.file = temp,
-      data = x,
+      data = prepared$data,
       parameters.to.save = parameters,
       n.chains = n_chains,
       n.iter = n_iter,
@@ -141,6 +147,8 @@ urc_two_mcmc <- function(x,
       RNGname = "Wichmann-Hill",
       jags.seed = seed
     )
+    check_loglik_columns(fit, prepared$n_scored)
+    fit
   }
 
   # --- JAGS files ---
@@ -180,7 +188,7 @@ urc_two_mcmc <- function(x,
   rownames(dics) <- NULL
   rownames(waics) <- NULL
   rownames(loos) <- NULL
-  
+
   list(
     models = models,
     dics = dics,

@@ -136,30 +136,29 @@
 #'   )
 #' }
 urc_density <- function(
-    model,
-    parameters = NULL,
-    exclude = NULL,
-    deviance = FALSE,
-    labels = NULL,
-    fill = "#333333",
-    color = NA,
-    alpha = 0.25,
-    linewidth = 0.6,
-    adjust = 1,
-    scales = "free",
-    ncol = NULL,
-    nrow = NULL,
-    x_label = "Posterior",
-    y_label = "Density",
-    title = NULL,
-    subtitle = NULL,
-    caption = NULL,
-    theme = ggplot2::theme_minimal(),
-    theme_args = list(),
-    density_args = list(),
-    ...
+  model,
+  parameters = NULL,
+  exclude = NULL,
+  deviance = FALSE,
+  labels = NULL,
+  fill = "#333333",
+  color = NA,
+  alpha = 0.25,
+  linewidth = 0.6,
+  adjust = 1,
+  scales = "free",
+  ncol = NULL,
+  nrow = NULL,
+  x_label = "Posterior",
+  y_label = "Density",
+  title = NULL,
+  subtitle = NULL,
+  caption = NULL,
+  theme = ggplot2::theme_minimal(),
+  theme_args = list(),
+  density_args = list(),
+  ...
 ) {
-
   # -------------------------------------------------------------------
   # Check model object
   # -------------------------------------------------------------------
@@ -214,7 +213,6 @@ urc_density <- function(
   # -------------------------------------------------------------------
 
   if (!deviance) {
-
     samples <- samples |>
       dplyr::filter(
         base_parameter != "deviance"
@@ -226,14 +224,13 @@ urc_density <- function(
   # -------------------------------------------------------------------
 
   if (!is.character(scales) ||
-      length(scales) != 1 ||
-      !scales %in% c(
-        "fixed",
-        "free",
-        "free_x",
-        "free_y"
-      )) {
-
+    length(scales) != 1 ||
+    !scales %in% c(
+      "fixed",
+      "free",
+      "free_x",
+      "free_y"
+    )) {
     stop(
       paste0(
         "`scales` must be one of: ",
@@ -248,11 +245,9 @@ urc_density <- function(
   # -------------------------------------------------------------------
 
   if (!is.null(labels)) {
-
     if (!is.character(labels) ||
-        is.null(names(labels)) ||
-        any(names(labels) == "")) {
-
+      is.null(names(labels)) ||
+      any(names(labels) == "")) {
       stop(
         "`labels` must be a named character vector.",
         call. = FALSE
@@ -265,11 +260,10 @@ urc_density <- function(
   # -------------------------------------------------------------------
 
   if (!is.numeric(alpha) ||
-      length(alpha) != 1 ||
-      is.na(alpha) ||
-      alpha < 0 ||
-      alpha > 1) {
-
+    length(alpha) != 1 ||
+    is.na(alpha) ||
+    alpha < 0 ||
+    alpha > 1) {
     stop(
       "`alpha` must be a single value between 0 and 1.",
       call. = FALSE
@@ -281,10 +275,9 @@ urc_density <- function(
   # -------------------------------------------------------------------
 
   if (!is.numeric(adjust) ||
-      length(adjust) != 1 ||
-      is.na(adjust) ||
-      adjust <= 0) {
-
+    length(adjust) != 1 ||
+    is.na(adjust) ||
+    adjust <= 0) {
     stop(
       "`adjust` must be a positive numeric value.",
       call. = FALSE
@@ -314,7 +307,6 @@ urc_density <- function(
   # -------------------------------------------------------------------
 
   if (!is.null(parameters)) {
-
     if (!is.character(parameters)) {
       stop(
         "`parameters` must be a character vector or NULL.",
@@ -341,7 +333,6 @@ urc_density <- function(
     )
 
     if (length(missing_parameters) > 0) {
-
       warning(
         "The following parameters were not found: ",
         paste(
@@ -364,7 +355,6 @@ urc_density <- function(
   # -------------------------------------------------------------------
 
   if (!is.null(exclude)) {
-
     if (!is.character(exclude)) {
       stop(
         "`exclude` must be a character vector or NULL.",
@@ -386,7 +376,6 @@ urc_density <- function(
   # -------------------------------------------------------------------
 
   if (nrow(samples) == 0) {
-
     stop(
       "No posterior samples available for the selected parameters.",
       call. = FALSE
@@ -457,7 +446,7 @@ urc_density <- function(
   ) +
     density_layer +
     ggplot2::facet_wrap(
-      ~ parameter_label,
+      ~parameter_label,
       scales = scales,
       ncol = ncol,
       nrow = nrow
@@ -476,7 +465,6 @@ urc_density <- function(
   # -------------------------------------------------------------------
 
   if (length(theme_args) > 0) {
-
     p <- p +
       do.call(
         ggplot2::theme,
@@ -491,7 +479,6 @@ urc_density <- function(
   additional_layers <- list(...)
 
   if (length(additional_layers) > 0) {
-
     for (layer in additional_layers) {
       p <- p + layer
     }

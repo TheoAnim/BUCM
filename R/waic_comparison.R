@@ -4,7 +4,7 @@
 
 waic_comparison <- function(models, thresh) {
   model_names <- c("poisson", "zip", "negbinom")
-  waic_values <- furrr::future_map(models, \(x) x$BUGSoutput$sims.list$loglik) |>
+  waic_values <- furrr::future_map(models, \(x) as.matrix(x$BUGSoutput$sims.list$loglik)) |>
     furrr::future_map(loo::waic) |>
     furrr::future_map_dbl(\(x) x$estimates["waic", "Estimate"])
   data.frame(

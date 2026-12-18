@@ -142,31 +142,30 @@
 #'   )
 #' }
 urc_hist <- function(
-    model,
-    parameters = NULL,
-    exclude = NULL,
-    deviance = FALSE,
-    labels = NULL,
-    bins = 30,
-    binwidth = NULL,
-    fill = NA,
-    color = "#333333",
-    alpha = 1,
-    linewidth = 0.4,
-    scales = "free",
-    ncol = NULL,
-    nrow = NULL,
-    x_label = "Posterior",
-    y_label = "Density",
-    title = NULL,
-    subtitle = NULL,
-    caption = NULL,
-    theme = ggplot2::theme_minimal(),
-    theme_args = list(),
-    histogram_args = list(),
-    ...
+  model,
+  parameters = NULL,
+  exclude = NULL,
+  deviance = FALSE,
+  labels = NULL,
+  bins = 30,
+  binwidth = NULL,
+  fill = NA,
+  color = "#333333",
+  alpha = 1,
+  linewidth = 0.4,
+  scales = "free",
+  ncol = NULL,
+  nrow = NULL,
+  x_label = "Posterior",
+  y_label = "Density",
+  title = NULL,
+  subtitle = NULL,
+  caption = NULL,
+  theme = ggplot2::theme_minimal(),
+  theme_args = list(),
+  histogram_args = list(),
+  ...
 ) {
-
   # -------------------------------------------------------------------
   # Check model object
   # -------------------------------------------------------------------
@@ -221,7 +220,6 @@ urc_hist <- function(
   # -------------------------------------------------------------------
 
   if (!deviance) {
-
     plot_data <- plot_data |>
       dplyr::filter(
         base_parameter != "deviance"
@@ -233,14 +231,13 @@ urc_hist <- function(
   # -------------------------------------------------------------------
 
   if (!is.character(scales) ||
-      length(scales) != 1 ||
-      !scales %in% c(
-        "fixed",
-        "free",
-        "free_x",
-        "free_y"
-      )) {
-
+    length(scales) != 1 ||
+    !scales %in% c(
+      "fixed",
+      "free",
+      "free_x",
+      "free_y"
+    )) {
     stop(
       paste0(
         "`scales` must be one of: ",
@@ -255,7 +252,6 @@ urc_hist <- function(
   # -------------------------------------------------------------------
 
   if (!is.null(parameters)) {
-
     if (!is.character(parameters)) {
       stop(
         "`parameters` must be a character vector or NULL.",
@@ -282,7 +278,6 @@ urc_hist <- function(
     )
 
     if (length(missing_parameters) > 0) {
-
       warning(
         "The following parameters were not found: ",
         paste(
@@ -305,7 +300,6 @@ urc_hist <- function(
   # -------------------------------------------------------------------
 
   if (!is.null(exclude)) {
-
     if (!is.character(exclude)) {
       stop(
         "`exclude` must be a character vector or NULL.",
@@ -327,7 +321,6 @@ urc_hist <- function(
   # -------------------------------------------------------------------
 
   if (nrow(plot_data) == 0) {
-
     stop(
       "No posterior samples available for the selected parameters.",
       call. = FALSE
@@ -339,11 +332,9 @@ urc_hist <- function(
   # -------------------------------------------------------------------
 
   if (!is.null(labels)) {
-
     if (!is.character(labels) ||
-        is.null(names(labels)) ||
-        any(names(labels) == "")) {
-
+      is.null(names(labels)) ||
+      any(names(labels) == "")) {
       stop(
         "`labels` must be a named character vector.",
         call. = FALSE
@@ -356,10 +347,9 @@ urc_hist <- function(
   # -------------------------------------------------------------------
 
   if (!is.numeric(bins) ||
-      length(bins) != 1 ||
-      is.na(bins) ||
-      bins <= 0) {
-
+    length(bins) != 1 ||
+    is.na(bins) ||
+    bins <= 0) {
     stop(
       "`bins` must be a positive numeric value.",
       call. = FALSE
@@ -367,12 +357,10 @@ urc_hist <- function(
   }
 
   if (!is.null(binwidth)) {
-
     if (!is.numeric(binwidth) ||
-        length(binwidth) != 1 ||
-        is.na(binwidth) ||
-        binwidth <= 0) {
-
+      length(binwidth) != 1 ||
+      is.na(binwidth) ||
+      binwidth <= 0) {
       stop(
         "`binwidth` must be NULL or a positive numeric value.",
         call. = FALSE
@@ -381,11 +369,10 @@ urc_hist <- function(
   }
 
   if (!is.numeric(alpha) ||
-      length(alpha) != 1 ||
-      is.na(alpha) ||
-      alpha < 0 ||
-      alpha > 1) {
-
+    length(alpha) != 1 ||
+    is.na(alpha) ||
+    alpha < 0 ||
+    alpha > 1) {
     stop(
       "`alpha` must be a single value between 0 and 1.",
       call. = FALSE
@@ -477,7 +464,7 @@ urc_hist <- function(
   ) +
     histogram_layer +
     ggplot2::facet_wrap(
-      ~ parameter_label,
+      ~parameter_label,
       scales = scales,
       ncol = ncol,
       nrow = nrow
@@ -496,7 +483,6 @@ urc_hist <- function(
   # -------------------------------------------------------------------
 
   if (length(theme_args) > 0) {
-
     p <- p +
       do.call(
         ggplot2::theme,
@@ -511,7 +497,6 @@ urc_hist <- function(
   additional_layers <- list(...)
 
   if (length(additional_layers) > 0) {
-
     for (layer in additional_layers) {
       p <- p + layer
     }

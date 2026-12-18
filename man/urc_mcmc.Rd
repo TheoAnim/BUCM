@@ -28,7 +28,12 @@ urc_mcmc(
 \item{ystar}{A numeric vector of true counts for the validation data.}
 \item{yval}{A numeric vector of validated counts corresponding to
 \code{ystar}.}
-}}
+}
+When validation data are absent, omit both \code{ystar} and \code{yval}
+or set both to \code{NULL}. Empty vectors and pairs with both values
+\code{NA} are also treated as absent. Complete zero-count pairs are
+retained. Partially observed pairs are rejected. Absent validation records
+are omitted from the JAGS model and from WAIC and PSIS-LOO scoring.}
 
 \item{thresh}{Numeric. The threshold used for the parsimony rule. If the
 underreported Poisson model is within \code{thresh} units of the minimum

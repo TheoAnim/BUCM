@@ -1,4 +1,3 @@
-
 generate_valid_data <- function(n_obs = 15, n_val = 10) {
   set.seed(123)
   y_star_val <- rpois(n_val, lambda = 5 * 0.7)
@@ -10,9 +9,9 @@ generate_valid_data <- function(n_obs = 15, n_val = 10) {
 }
 
 test_that("urc_mcmc fails gracefully with incorrect input", {
-  # 1. Test missing names in list
+  # 1. A validation component cannot be supplied without its pair.
   bad_x <- list(yobs = c(1, 2, 3), ystar = c(1, 1, 0)) # missing yval
-  expect_error(urc_mcmc(bad_x), "must be a named list")
+  expect_error(urc_mcmc(bad_x), "equal lengths")
 
   # 2. Test non-list input
   expect_error(urc_mcmc(c(1, 2, 3)), "Argument 'x' must be a named list")
@@ -77,8 +76,8 @@ test_that("parallel execution handles ellipsis and custom settings", {
         n_iter = 60,
         n_burnin = 20,
         parallel = TRUE,
-        refresh = 0,    # Passed via ...
-        quiet = FALSE   # Passed via ...
+        refresh = 0, # Passed via ...
+        quiet = FALSE # Passed via ...
       )
     })
   })
