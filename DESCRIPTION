@@ -28,6 +28,7 @@ Imports:
 Suggests: 
     bayesplot,
     MCMCvis,
+    parallelly,
     kableExtra,
     knitr,
     rmarkdown,
