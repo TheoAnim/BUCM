@@ -159,7 +159,7 @@ in the main study sample.</p>
 <span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">ggplot</span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">geom_bar</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span><span class="va">y</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">facet_grid</span><span class="op">(</span><span class="op">~</span> <span class="va">type</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">facet_grid</span><span class="op">(</span><span class="op">~</span><span class="va">type</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">labs</span><span class="op">(</span></span>
 <span>    x <span class="op">=</span> <span class="st">"Count"</span>,</span>
 <span>    y <span class="op">=</span> <span class="st">"Frequency"</span></span>
@@ -195,11 +195,11 @@ and diagnose WAIC and PSIS-LOO methods (Take note of warnings for WAIC
 and PSIS-LOO computations, see original <code>loo</code>
 documentation).</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">bayes_count_models</span><span class="op">$</span><span class="va">models</span><span class="op">$</span><span class="va">poisson</span> <span class="op">|&gt;</span> </span>
+<code class="sourceCode R"><span><span class="va">bayes_count_models</span><span class="op">$</span><span class="va">models</span><span class="op">$</span><span class="va">poisson</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">BUCM</span><span class="fu">::</span><span class="fu"><a href="../reference/urc_trace.html">urc_trace</a></span><span class="op">(</span>parameters <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"lambda"</span>, <span class="st">"p"</span><span class="op">)</span>, alpha <span class="op">=</span> <span class="fl">.5</span><span class="op">)</span></span></code></pre></div>
 <p><img src="vignette_files/figure-html/unnamed-chunk-8-1.png" class="r-plt" alt="" width="90%" style="display: block; margin: auto;"></p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">bayes_count_models</span><span class="op">$</span><span class="va">models</span><span class="op">$</span><span class="va">poisson</span> <span class="op">|&gt;</span> </span>
+<code class="sourceCode R"><span><span class="va">bayes_count_models</span><span class="op">$</span><span class="va">models</span><span class="op">$</span><span class="va">poisson</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">BUCM</span><span class="fu">::</span><span class="fu"><a href="../reference/urc_density.html">urc_density</a></span><span class="op">(</span>parameters <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"lambda"</span>, <span class="st">"p"</span><span class="op">)</span>, alpha <span class="op">=</span> <span class="fl">.5</span><span class="op">)</span></span></code></pre></div>
 <p><img src="vignette_files/figure-html/unnamed-chunk-9-1.png" class="r-plt" alt="" width="90%" style="display: block; margin: auto;"></p>
 <p><strong>BUCM</strong> is compatible with bayesplot package. Pass
@@ -221,25 +221,25 @@ specify the parameters; otherwise, log-likelihoods will be included.</p>
 <p>Values of each criterion for the three models</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># using DIC for model selection</span></span>
-<span><span class="va">bayes_count_models</span><span class="op">$</span><span class="va">dics</span> </span>
+<span><span class="va">bayes_count_models</span><span class="op">$</span><span class="va">dics</span></span>
 <span><span class="co">#&gt;   model_names      DIC</span></span>
-<span><span class="co">#&gt; 1     poisson 1907.629</span></span>
-<span><span class="co">#&gt; 2         zip 1952.435</span></span>
-<span><span class="co">#&gt; 3    negbinom 1913.327</span></span></code></pre></div>
+<span><span class="co">#&gt; 1     poisson 1907.260</span></span>
+<span><span class="co">#&gt; 2         zip 1948.344</span></span>
+<span><span class="co">#&gt; 3    negbinom 1912.671</span></span></code></pre></div>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># using WAIC for model selection</span></span>
-<span><span class="va">bayes_count_models</span><span class="op">$</span><span class="va">waics</span> </span>
+<span><span class="va">bayes_count_models</span><span class="op">$</span><span class="va">waics</span></span>
 <span><span class="co">#&gt;   model_names     waic</span></span>
-<span><span class="co">#&gt; 1     poisson 1907.194</span></span>
-<span><span class="co">#&gt; 2         zip 1908.704</span></span>
-<span><span class="co">#&gt; 3    negbinom 1910.693</span></span></code></pre></div>
+<span><span class="co">#&gt; 1     poisson 1906.947</span></span>
+<span><span class="co">#&gt; 2         zip 1908.443</span></span>
+<span><span class="co">#&gt; 3    negbinom 1910.377</span></span></code></pre></div>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># using PSIS-LOO for model selection</span></span>
 <span><span class="va">bayes_count_models</span><span class="op">$</span><span class="va">loos</span></span>
 <span><span class="co">#&gt;   model_names      loo</span></span>
-<span><span class="co">#&gt; 1     poisson 1907.203</span></span>
-<span><span class="co">#&gt; 2         zip 1903.827</span></span>
-<span><span class="co">#&gt; 3    negbinom 1910.701</span></span></code></pre></div>
+<span><span class="co">#&gt; 1     poisson 1906.954</span></span>
+<span><span class="co">#&gt; 2         zip 1903.826</span></span>
+<span><span class="co">#&gt; 3    negbinom 1910.387</span></span></code></pre></div>
 <p>Show plausible model selected as being parsimonious or having the
 smallest criterion value</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
@@ -263,16 +263,16 @@ smallest criterion value</p>
 <code class="sourceCode R"><span><span class="va">bayes_count_models</span><span class="op">$</span><span class="va">models</span><span class="op">$</span><span class="va">poisson</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">BUCM</span><span class="fu">::</span><span class="fu"><a href="../reference/urc_posterior_summary.html">urc_posterior_summary</a></span><span class="op">(</span>exclude <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mu"</span>, <span class="st">"deviance"</span><span class="op">)</span>, digits <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
 <span><span class="co">#&gt;        mean    sd 2.5%  50% 97.5% Rhat n.eff</span></span>
-<span><span class="co">#&gt; lambda 5.00 0.160 4.70 5.00  5.30    1  2000</span></span>
-<span><span class="co">#&gt; p      0.69 0.017 0.65 0.69  0.72    1  1884</span></span></code></pre></div>
+<span><span class="co">#&gt; lambda 5.00 0.150 4.70 5.00  5.30    1  1878</span></span>
+<span><span class="co">#&gt; p      0.69 0.017 0.65 0.69  0.72    1  2000</span></span></code></pre></div>
 <p>Posterior summaries can also be obtained using
 <code>MCMCvis</code>.</p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">bayes_count_models</span><span class="op">$</span><span class="va">models</span><span class="op">$</span><span class="va">poisson</span> <span class="op">|&gt;</span> </span>
+<code class="sourceCode R"><span><span class="va">bayes_count_models</span><span class="op">$</span><span class="va">models</span><span class="op">$</span><span class="va">poisson</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">MCMCvis</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/MCMCvis/man/MCMCsummary.html" class="external-link">MCMCsummary</a></span><span class="op">(</span>params <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"lambda"</span>, <span class="st">"p"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;             mean         sd      2.5%       50%     97.5% Rhat n.eff</span></span>
-<span><span class="co">#&gt; lambda 5.0163106 0.15904592 4.7118912 5.0144230 5.3415684    1  2000</span></span>
-<span><span class="co">#&gt; p      0.6890235 0.01735544 0.6544488 0.6893771 0.7219655    1  1884</span></span></code></pre></div>
+<span><span class="co">#&gt; lambda 5.0235885 0.15133925 4.7407309 5.0179263 5.3275714    1  1878</span></span>
+<span><span class="co">#&gt; p      0.6886325 0.01725449 0.6530781 0.6891192 0.7219834    1  2000</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level3">
@@ -280,9 +280,12 @@ smallest criterion value</p>
 </h3>
 <p>Assuming no validation set, we can try informative priors on the
 parameters</p>
+<p>Use <code>NULL</code> for both validation components when they are
+unavailable. The corresponding validation block is omitted from the
+fitted model and its scores.</p>
 <div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">bayes_count_models2</span> <span class="op">&lt;-</span> <span class="fu">BUCM</span><span class="fu">::</span><span class="fu"><a href="../reference/urc_mcmc.html">urc_mcmc</a></span><span class="op">(</span></span>
-<span>  x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>ystar <span class="op">=</span> <span class="cn">NA</span>, yval <span class="op">=</span> <span class="cn">NA</span>, yobs <span class="op">=</span> <span class="va">yobs</span><span class="op">)</span>,</span>
+<span>  x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>ystar <span class="op">=</span> <span class="cn">NULL</span>, yval <span class="op">=</span> <span class="cn">NULL</span>, yobs <span class="op">=</span> <span class="va">yobs</span><span class="op">)</span>,</span>
 <span>  prior_p <span class="op">=</span> <span class="st">"dbeta(70, 30)"</span>,</span>
 <span>  prior_lambda <span class="op">=</span> <span class="st">"dgamma(25, 5)"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -319,10 +322,10 @@ informative priors centered on the values used to generate the data.</p>
 <span>  x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>    yobs1 <span class="op">=</span> <span class="va">yobs1</span>,</span>
 <span>    yobs2 <span class="op">=</span> <span class="va">yobs2</span>,</span>
-<span>    ystar1 <span class="op">=</span> <span class="cn">NA</span>,</span>
-<span>    yval1 <span class="op">=</span> <span class="cn">NA</span>,</span>
-<span>    ystar2 <span class="op">=</span> <span class="cn">NA</span>,</span>
-<span>    yval2 <span class="op">=</span> <span class="cn">NA</span></span>
+<span>    ystar1 <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>    yval1 <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>    ystar2 <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>    yval2 <span class="op">=</span> <span class="cn">NULL</span></span>
 <span>  <span class="op">)</span>,</span>
 <span>  prior_p1 <span class="op">=</span> <span class="st">"dbeta(70, 30)"</span>,</span>
 <span>  prior_p2 <span class="op">=</span> <span class="st">"dbeta(60, 40)"</span>,</span>
@@ -358,9 +361,9 @@ underlying distributions as ZIP. We can inspect the PSIS-LOO values.</p>
 <div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">bayes_two_count_models</span><span class="op">$</span><span class="va">loos</span></span>
 <span><span class="co">#&gt;   model_names      loo</span></span>
-<span><span class="co">#&gt; 1     poisson 2526.654</span></span>
-<span><span class="co">#&gt; 2         zip 2523.258</span></span>
-<span><span class="co">#&gt; 3    negbinom 2534.212</span></span></code></pre></div>
+<span><span class="co">#&gt; 1     poisson 2507.476</span></span>
+<span><span class="co">#&gt; 2         zip 2504.029</span></span>
+<span><span class="co">#&gt; 3    negbinom 2514.904</span></span></code></pre></div>
 <p>In this case, it is reasonable to apply the parsimony rule to choose
 Poisson as the underlying distribution since the PSIS-LOO value is
 within 4 units of the ZIP value.</p>
@@ -399,11 +402,11 @@ probability.</p>
 <code class="sourceCode R"><span><span class="va">ae_unequal_reporting</span> <span class="op">&lt;-</span> <span class="fu">BUCM</span><span class="fu">::</span><span class="fu"><a href="../reference/urc_two_mcmc.html">urc_two_mcmc</a></span><span class="op">(</span></span>
 <span>  x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>    yobs1 <span class="op">=</span> <span class="va">site_3010_ae</span><span class="op">$</span><span class="va">ae_count_cumulative</span>,</span>
-<span>    ystar1 <span class="op">=</span> <span class="cn">NA</span>,</span>
-<span>    yval1 <span class="op">=</span> <span class="cn">NA</span>,</span>
+<span>    ystar1 <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>    yval1 <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>    yobs2 <span class="op">=</span> <span class="va">site_3069_ae</span><span class="op">$</span><span class="va">ae_count_cumulative</span>,</span>
-<span>    ystar2 <span class="op">=</span> <span class="cn">NA</span>,</span>
-<span>    yval2 <span class="op">=</span> <span class="cn">NA</span></span>
+<span>    ystar2 <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>    yval2 <span class="op">=</span> <span class="cn">NULL</span></span>
 <span>  <span class="op">)</span>,</span>
 <span>  thresh <span class="op">=</span> <span class="fl">2</span>,</span>
 <span>  prior_p1 <span class="op">=</span> <span class="st">"dbeta(30, 10)"</span>,</span>
@@ -451,72 +454,72 @@ model diagnostics.</p>
 <tr class="odd">
 <td align="left">c1</td>
 <td align="right">2.30</td>
-<td align="right">0.950</td>
+<td align="right">0.940</td>
 <td align="right">0.92</td>
 <td align="right">2.10</td>
-<td align="right">4.60</td>
+<td align="right">4.50</td>
 <td align="right">1.00</td>
-<td align="right">1907</td>
+<td align="right">2000</td>
 </tr>
 <tr class="even">
 <td align="left">c2</td>
-<td align="right">2.30</td>
+<td align="right">2.20</td>
 <td align="right">1.100</td>
-<td align="right">0.80</td>
+<td align="right">0.73</td>
 <td align="right">2.00</td>
-<td align="right">5.20</td>
+<td align="right">4.80</td>
 <td align="right">1.00</td>
-<td align="right">1540</td>
+<td align="right">1578</td>
 </tr>
 <tr class="odd">
 <td align="left">lambda1</td>
 <td align="right">19.00</td>
-<td align="right">3.700</td>
+<td align="right">3.600</td>
 <td align="right">13.00</td>
 <td align="right">18.00</td>
 <td align="right">27.00</td>
 <td align="right">1.00</td>
-<td align="right">2051</td>
+<td align="right">1834</td>
 </tr>
 <tr class="even">
 <td align="left">lambda2</td>
-<td align="right">27.00</td>
-<td align="right">6.100</td>
-<td align="right">17.00</td>
 <td align="right">26.00</td>
-<td align="right">40.00</td>
+<td align="right">6.000</td>
+<td align="right">16.00</td>
+<td align="right">26.00</td>
+<td align="right">39.00</td>
 <td align="right">1.01</td>
-<td align="right">1780</td>
+<td align="right">1704</td>
 </tr>
 <tr class="odd">
 <td align="left">p1</td>
 <td align="right">0.76</td>
-<td align="right">0.065</td>
+<td align="right">0.066</td>
 <td align="right">0.62</td>
-<td align="right">0.76</td>
-<td align="right">0.87</td>
+<td align="right">0.77</td>
+<td align="right">0.88</td>
 <td align="right">1.00</td>
-<td align="right">1729</td>
+<td align="right">2000</td>
 </tr>
 <tr class="even">
 <td align="left">p2</td>
 <td align="right">0.58</td>
-<td align="right">0.074</td>
-<td align="right">0.43</td>
+<td align="right">0.073</td>
+<td align="right">0.44</td>
 <td align="right">0.58</td>
 <td align="right">0.72</td>
 <td align="right">1.00</td>
-<td align="right">1897</td>
+<td align="right">1669</td>
 </tr>
 <tr class="odd">
 <td align="left">rates_ratio</td>
-<td align="right">0.74</td>
+<td align="right">0.75</td>
 <td align="right">0.220</td>
 <td align="right">0.40</td>
 <td align="right">0.71</td>
 <td align="right">1.30</td>
 <td align="right">1.00</td>
-<td align="right">2049</td>
+<td align="right">1865</td>
 </tr>
 </tbody>
 </table>

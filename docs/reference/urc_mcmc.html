@@ -104,7 +104,11 @@ is selected.</p>
 <code>ystar</code>.</p></dd>
 
 
-</dl></dd>
+</dl><p>When validation data are absent, omit both <code>ystar</code> and <code>yval</code>
+or set both to <code>NULL</code>. Empty vectors and pairs with both values
+<code>NA</code> are also treated as absent. Complete zero-count pairs are
+retained. Partially observed pairs are rejected. Absent validation records
+are omitted from the JAGS model and from WAIC and PSIS-LOO scoring.</p></dd>
 
 
 <dt id="arg-thresh">thresh<a class="anchor" aria-label="anchor" href="#arg-thresh"></a></dt>

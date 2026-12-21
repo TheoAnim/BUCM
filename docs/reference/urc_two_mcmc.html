@@ -95,10 +95,16 @@ is selected.</p>
 
 
 <dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
-<dd><p>A named list containing the data for JAGS models. Must include:
-<code>yobs1</code>, <code>yobs2</code> (observed counts subject to underreporting),
-<code>ystar1</code>, <code>ystar2</code> (true counts for validation),
-<code>yval1</code>, <code>yval2</code> (validation observed counts)</p></dd>
+<dd><p>A named list containing <code>yobs1</code> and <code>yobs2</code>
+(observed counts subject to underreporting). For each group, optionally
+supply paired true and reported validation counts as <code>ystar1</code>,
+<code>yval1</code> or <code>ystar2</code>, <code>yval2</code>. When a group has no validation
+data, omit both components or set both to <code>NULL</code>. Empty vectors and
+pairs with both values <code>NA</code> are also treated as absent. Complete
+zero-count pairs are retained; partially observed pairs are rejected.
+Validation data may be available for either, both, or neither group.
+Absent records are omitted from the JAGS model and from WAIC and PSIS-LOO
+scoring.</p></dd>
 
 
 <dt id="arg-thresh">thresh<a class="anchor" aria-label="anchor" href="#arg-thresh"></a></dt>
