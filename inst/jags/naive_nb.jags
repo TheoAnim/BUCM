@@ -1,10 +1,10 @@
 model{
  for(i in 1:n_obs){
-            yobs[i] ~ dnegbin(prob, c)
-            loglik[i] <- logdensity.negbin(yobs[i], prob, c)
+            yobs[i] ~ dnegbin(prob, 1 / c)
+            loglik[i] <- logdensity.negbin(yobs[i], prob, 1 / c)
           }
-    #hyperpriors
-    prob <- c/(c + lambda)
+    # NB dispersion: variance = mean + c * mean^2; JAGS size = 1 / c.
+    prob <- 1 / (1 + c * lambda)
     c ~ prior_c
     lambda ~  prior_lambda
 }

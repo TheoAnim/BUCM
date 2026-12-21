@@ -43,6 +43,9 @@ is selected."><!-- mathjax --><script src="https://cdnjs.cloudflare.com/ajax/lib
       <a href="../articles/vignette.html">Bayesian Underreported Count Modeling</a>
     </li>
   </ul></li>
+<li>
+  <a href="../news/index.html">Changelog</a>
+</li>
       </ul><ul class="nav navbar-nav navbar-right"></ul></div><!--/.nav-collapse -->
   </div><!--/.container -->
 </div><!--/.navbar -->
@@ -126,13 +129,15 @@ criterion is selected. Applied separately to DIC, WAIC, and PSIS-LOO. Default is
 
 
 <dt id="arg-prior-c-">prior_c1<a class="anchor" aria-label="anchor" href="#arg-prior-c-"></a></dt>
-<dd><p>Prior for the NB dispersion parameter in sample 1
-(NB only).</p></dd>
+<dd><p>Prior placed directly on the positive NB dispersion
+<code>c1</code> in sample 1. A count with mean <code>mu1</code> has variance
+<code>mu1 + c1 * mu1^2</code>; the NB size parameter is <code>1 / c1</code>.</p></dd>
 
 
 <dt id="arg-prior-c-">prior_c2<a class="anchor" aria-label="anchor" href="#arg-prior-c-"></a></dt>
-<dd><p>Prior for the NB dispersion parameter in sample 2
-(NB only).</p></dd>
+<dd><p>Prior placed directly on the positive NB dispersion
+<code>c2</code> in sample 2. A count with mean <code>mu2</code> has variance
+<code>mu2 + c2 * mu2^2</code>; the NB size parameter is <code>1 / c2</code>.</p></dd>
 
 
 <dt id="arg-n-iter">n_iter<a class="anchor" aria-label="anchor" href="#arg-n-iter"></a></dt>

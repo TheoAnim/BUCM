@@ -1,19 +1,19 @@
 model{
  for(i in 1:n_obs){
-            yobs[i] ~ dnegbin(prob, c)
-            loglik[i] <- logdensity.negbin(yobs[i], prob, c)
+            yobs[i] ~ dnegbin(prob, 1 / c)
+            loglik[i] <- logdensity.negbin(yobs[i], prob, 1 / c)
           }
         #validation data
         for(j in 1:n_valdata){
-          ystar[j] ~ dnegbin(prob_ystar, c)
+          ystar[j] ~ dnegbin(prob_ystar, 1 / c)
           yval[j] ~ dbin(p, ystar[j])
-          loglik[n_obs + j] <- logdensity.negbin(ystar[j], prob_ystar, c) + logdensity.bin(yval[j], p, ystar[j])
+          loglik[n_obs + j] <- logdensity.negbin(ystar[j], prob_ystar, 1 / c) + logdensity.bin(yval[j], p, ystar[j])
         }
 
-    #hyperpriors
-    prob <- c/(c + lambda * p)
+    # NB dispersion: variance = mean + c * mean^2; JAGS size = 1 / c.
+    prob <- 1 / (1 + c * lambda * p)
     c ~ prior_c
     lambda ~  prior_lambda
     p ~ prior_p
-    prob_ystar <- c/(c + lambda)
+    prob_ystar <- 1 / (1 + c * lambda)
 }

@@ -43,7 +43,9 @@ criterion is selected. Applied separately to DIC, WAIC, and PSIS-LOO. Default is
 
 \item{prior_lambda}{A prior distribution for the Poisson or ZIP rate parameter \code{lambda}.}
 
-\item{prior_c}{A prior distribution for the dispersion parameter \code{c} (NB only).}
+\item{prior_c}{A prior distribution placed directly on the positive NB
+dispersion parameter \code{c}, where a count with mean \code{mu} has
+variance \code{mu + c * mu^2}. The NB size parameter is \code{1 / c}.}
 
 \item{prior_p}{A prior distribution for the reporting probability \code{p}.}
 

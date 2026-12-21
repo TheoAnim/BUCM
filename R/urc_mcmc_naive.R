@@ -22,7 +22,9 @@
 #'
 #' @param prior_pi A prior distribution for the zero-inflation probability \code{pi} (ZIP only).
 #'
-#' @param prior_c A prior distribution for the dispersion parameter \code{c} (NB only).
+#' @param prior_c A prior distribution placed directly on the positive NB
+#'   dispersion parameter \code{c}, where a count with mean \code{mu} has
+#'   variance \code{mu + c * mu^2}. The NB size parameter is \code{1 / c}.
 #'
 #' @param n_iter Integer. Total number of MCMC iterations per chain.
 #'

@@ -53,9 +53,13 @@ criterion is selected. Applied separately to DIC, WAIC, and PSIS-LOO. Default is
 
 \item{prior_pi2}{Prior for zero-inflation probability (sample 2, ZIP only)}
 
-\item{prior_c1}{Prior for NB dispersion (sample 1, NB only)}
+\item{prior_c1}{Prior placed directly on the positive NB dispersion
+\code{c1} in sample 1. A count with mean \code{mu1} has variance
+\code{mu1 + c1 * mu1^2}; the NB size parameter is \code{1 / c1}.}
 
-\item{prior_c2}{Prior for NB dispersion (sample 2, NB only)}
+\item{prior_c2}{Prior placed directly on the positive NB dispersion
+\code{c2} in sample 2. A count with mean \code{mu2} has variance
+\code{mu2 + c2 * mu2^2}; the NB size parameter is \code{1 / c2}.}
 
 \item{n_iter}{Total number of MCMC iterations per chain.}
 

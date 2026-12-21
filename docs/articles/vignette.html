@@ -53,6 +53,9 @@
     </li>
   </ul>
 </li>
+<li>
+  <a href="../news/index.html">Changelog</a>
+</li>
       </ul>
 <ul class="nav navbar-nav navbar-right"></ul>
 </div>
@@ -225,21 +228,21 @@ specify the parameters; otherwise, log-likelihoods will be included.</p>
 <span><span class="co">#&gt;   model_names      DIC</span></span>
 <span><span class="co">#&gt; 1     poisson 1907.260</span></span>
 <span><span class="co">#&gt; 2         zip 1948.344</span></span>
-<span><span class="co">#&gt; 3    negbinom 1912.671</span></span></code></pre></div>
+<span><span class="co">#&gt; 3    negbinom 1907.392</span></span></code></pre></div>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># using WAIC for model selection</span></span>
 <span><span class="va">bayes_count_models</span><span class="op">$</span><span class="va">waics</span></span>
 <span><span class="co">#&gt;   model_names     waic</span></span>
 <span><span class="co">#&gt; 1     poisson 1906.947</span></span>
 <span><span class="co">#&gt; 2         zip 1908.443</span></span>
-<span><span class="co">#&gt; 3    negbinom 1910.377</span></span></code></pre></div>
+<span><span class="co">#&gt; 3    negbinom 1907.172</span></span></code></pre></div>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># using PSIS-LOO for model selection</span></span>
 <span><span class="va">bayes_count_models</span><span class="op">$</span><span class="va">loos</span></span>
 <span><span class="co">#&gt;   model_names      loo</span></span>
 <span><span class="co">#&gt; 1     poisson 1906.954</span></span>
 <span><span class="co">#&gt; 2         zip 1903.826</span></span>
-<span><span class="co">#&gt; 3    negbinom 1910.387</span></span></code></pre></div>
+<span><span class="co">#&gt; 3    negbinom 1907.181</span></span></code></pre></div>
 <p>Show plausible model selected as being parsimonious or having the
 smallest criterion value</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
@@ -363,7 +366,7 @@ underlying distributions as ZIP. We can inspect the PSIS-LOO values.</p>
 <span><span class="co">#&gt;   model_names      loo</span></span>
 <span><span class="co">#&gt; 1     poisson 2507.476</span></span>
 <span><span class="co">#&gt; 2         zip 2504.029</span></span>
-<span><span class="co">#&gt; 3    negbinom 2514.904</span></span></code></pre></div>
+<span><span class="co">#&gt; 3    negbinom 2507.542</span></span></code></pre></div>
 <p>In this case, it is reasonable to apply the parsimony rule to choose
 Poisson as the underlying distribution since the PSIS-LOO value is
 within 4 units of the ZIP value.</p>
@@ -453,49 +456,49 @@ model diagnostics.</p>
 <tbody>
 <tr class="odd">
 <td align="left">c1</td>
-<td align="right">2.30</td>
-<td align="right">0.940</td>
-<td align="right">0.92</td>
-<td align="right">2.10</td>
-<td align="right">4.50</td>
+<td align="right">0.51</td>
+<td align="right">0.230</td>
+<td align="right">0.21</td>
+<td align="right">0.47</td>
+<td align="right">1.10</td>
 <td align="right">1.00</td>
-<td align="right">2000</td>
+<td align="right">1681</td>
 </tr>
 <tr class="even">
 <td align="left">c2</td>
-<td align="right">2.20</td>
-<td align="right">1.100</td>
-<td align="right">0.73</td>
-<td align="right">2.00</td>
-<td align="right">4.80</td>
-<td align="right">1.00</td>
-<td align="right">1578</td>
+<td align="right">0.57</td>
+<td align="right">0.300</td>
+<td align="right">0.21</td>
+<td align="right">0.51</td>
+<td align="right">1.30</td>
+<td align="right">1.01</td>
+<td align="right">1489</td>
 </tr>
 <tr class="odd">
 <td align="left">lambda1</td>
 <td align="right">19.00</td>
-<td align="right">3.600</td>
-<td align="right">13.00</td>
+<td align="right">3.700</td>
+<td align="right">12.00</td>
 <td align="right">18.00</td>
 <td align="right">27.00</td>
-<td align="right">1.00</td>
-<td align="right">1834</td>
+<td align="right">1.01</td>
+<td align="right">1683</td>
 </tr>
 <tr class="even">
 <td align="left">lambda2</td>
-<td align="right">26.00</td>
-<td align="right">6.000</td>
+<td align="right">27.00</td>
+<td align="right">6.200</td>
 <td align="right">16.00</td>
 <td align="right">26.00</td>
-<td align="right">39.00</td>
+<td align="right">40.00</td>
 <td align="right">1.01</td>
-<td align="right">1704</td>
+<td align="right">1493</td>
 </tr>
 <tr class="odd">
 <td align="left">p1</td>
 <td align="right">0.76</td>
-<td align="right">0.066</td>
-<td align="right">0.62</td>
+<td align="right">0.064</td>
+<td align="right">0.63</td>
 <td align="right">0.77</td>
 <td align="right">0.88</td>
 <td align="right">1.00</td>
@@ -505,21 +508,21 @@ model diagnostics.</p>
 <td align="left">p2</td>
 <td align="right">0.58</td>
 <td align="right">0.073</td>
-<td align="right">0.44</td>
+<td align="right">0.43</td>
 <td align="right">0.58</td>
 <td align="right">0.72</td>
 <td align="right">1.00</td>
-<td align="right">1669</td>
+<td align="right">1801</td>
 </tr>
 <tr class="odd">
 <td align="left">rates_ratio</td>
-<td align="right">0.75</td>
-<td align="right">0.220</td>
-<td align="right">0.40</td>
+<td align="right">0.74</td>
+<td align="right">0.230</td>
+<td align="right">0.41</td>
 <td align="right">0.71</td>
 <td align="right">1.30</td>
-<td align="right">1.00</td>
-<td align="right">1865</td>
+<td align="right">1.01</td>
+<td align="right">1744</td>
 </tr>
 </tbody>
 </table>

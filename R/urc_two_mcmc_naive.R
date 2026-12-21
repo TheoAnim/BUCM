@@ -32,11 +32,13 @@
 #' @param prior_pi2 Prior for the zero-inflation probability in sample 2
 #'   (ZIP only).
 #'
-#' @param prior_c1 Prior for the NB dispersion parameter in sample 1
-#'   (NB only).
+#' @param prior_c1 Prior placed directly on the positive NB dispersion
+#'   \code{c1} in sample 1. A count with mean \code{mu1} has variance
+#'   \code{mu1 + c1 * mu1^2}; the NB size parameter is \code{1 / c1}.
 #'
-#' @param prior_c2 Prior for the NB dispersion parameter in sample 2
-#'   (NB only).
+#' @param prior_c2 Prior placed directly on the positive NB dispersion
+#'   \code{c2} in sample 2. A count with mean \code{mu2} has variance
+#'   \code{mu2 + c2 * mu2^2}; the NB size parameter is \code{1 / c2}.
 #'
 #' @param n_iter Total number of MCMC iterations per chain.
 #'

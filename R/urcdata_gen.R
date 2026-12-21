@@ -11,9 +11,10 @@ urcdata_gen <- function(lambda, p, pi = 0, c = 1, nobs = 100, nv = 0, fun) {
     yv <- stats::rbinom(nv, size = ystar, prob = p)
     y <- bizicount::rzip(nobs, lambda * p, pi)
   } else if (fun == "rnegbin") {
-    ystar <- stats::rnbinom(nv, mu = lambda, size = c)
+    # c is NB dispersion: variance = mean + c * mean^2.
+    ystar <- stats::rnbinom(nv, mu = lambda, size = 1 / c)
     yv <- stats::rbinom(nv, size = ystar, prob = p)
-    y <- stats::rnbinom(nobs, mu = lambda * p, size = c)
+    y <- stats::rnbinom(nobs, mu = lambda * p, size = 1 / c)
   } else {
     stop("fun must be rpois, rzip or rnegbin", call. = FALSE)
   }
@@ -22,4 +23,5 @@ urcdata_gen <- function(lambda, p, pi = 0, c = 1, nobs = 100, nv = 0, fun) {
     ystar = ystar,
     yobs = y
   )
+  
 }
