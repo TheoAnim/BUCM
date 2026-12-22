@@ -4,7 +4,10 @@ Version: 1.0.0
 Authors@R: c(
     person("Theophilus", "Anim Bediako",
            email = "theophilus.animbediako@gmail.com",
-           role = c("aut", "cre")))
+           role = c("aut", "cre")),
+    person("Jamie L.", "Roberman", role = "aut"),
+    person("Jackson", "Barth", role = "aut"),
+    person("James D.", "Stamey", role = "aut"))
 Description: Tools for modeling underreported count data using Bayesian inference. 
     Supports Poisson, Negative Binomial, and Zero-Inflated models with option to incorporate validation data.
 License: MIT
