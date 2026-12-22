@@ -42,6 +42,7 @@ model {
   pi2     ~ prior_pi2
 
   # ratio
-  rates_ratio <- lambda1/lambda2
+  rates_ratio <- ((1 - pi1) * lambda1 + 0.001) /
+                 ((1 - pi2) * lambda2 + 0.001)
 
 }
