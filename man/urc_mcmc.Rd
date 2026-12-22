@@ -18,6 +18,8 @@ urc_mcmc(
   inits = NULL,
   parallel = FALSE,
   quiet = TRUE,
+  models = c("poisson", "zip", "negbinom"),
+  compute_criteria = TRUE,
   ...
 )
 }
@@ -67,11 +69,23 @@ If \code{TRUE}, model fitting is performed in parallel using the
 This enables simultaneous fitting of the Poisson, zero-inflated Poisson,
 and negative binomial models across multiple workers.
 If \code{FALSE}, the models are fitted sequentially.}
+
+\item{models}{Character vector specifying the models to fit.
+Allowed values are \code{"poisson"}, \code{"zip"}, and
+\code{"negbinom"}. Defaults to all three models.}
+
+\item{compute_criteria}{Logical; defaults to \code{TRUE}.
+Whether to compute DIC, WAIC, and PSIS-LOO for the models
+specified by \code{models} and select a preferred model under
+each criterion using \code{thresh}. If \code{FALSE}, model
+fitting proceeds without criterion computation or model
+selection; pointwise log-likelihood draws are not retained,
+and criterion tables and preferred-model fields are \code{NULL}.}
 }
 \value{
 A named list with the following components:
 \describe{
-\item{models}{A list of the three fitted model objects (class \code{rjags}).}
+\item{models}{A named list of the selected fitted model objects (class \code{rjags}).}
 \item{dics}{A named numeric vector of DIC values for each model.}
 \item{waics}{A named numeric vector of WAIC values for each model.}
 \item{loos}{A named numeric vector of LOO values for each model.}
@@ -82,9 +96,10 @@ A named list with the following components:
 \code{vignette("vignette", package = "BUCM")}.
 }
 \description{
-Fits Poisson, zero-inflated Poisson (ZIP), and negative binomial (NB) models
-for underreported count data using JAGS. Model selection
-is performed using the Deviance Information Criterion (DIC), Watanabe-Akaike
+Fits selected Poisson, zero-inflated Poisson (ZIP), and negative binomial (NB)
+models for underreported count data using JAGS. By default, all three models
+are fitted and model selection is performed using the Deviance Information
+Criterion (DIC), Watanabe-Akaike
 Information Criterion (WAIC), and Pareto-smoothed importance sampling
 leave-one-out cross-validation (PSIS-LOO). For each criterion, the function
 applies a parsimony rule that favors the underreported Poisson model when its

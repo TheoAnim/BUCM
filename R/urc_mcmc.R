@@ -1,9 +1,10 @@
 #' @title Fit Models for Underreported Count Data Using JAGS
 #'
 #' @description
-#' Fits Poisson, zero-inflated Poisson (ZIP), and negative binomial (NB) models
-#' for underreported count data using JAGS. Model selection
-#' is performed using the Deviance Information Criterion (DIC), Watanabe-Akaike
+#' Fits selected Poisson, zero-inflated Poisson (ZIP), and negative binomial (NB)
+#' models for underreported count data using JAGS. By default, all three models
+#' are fitted and model selection is performed using the Deviance Information
+#' Criterion (DIC), Watanabe-Akaike
 #' Information Criterion (WAIC), and Pareto-smoothed importance sampling
 #' leave-one-out cross-validation (PSIS-LOO). For each criterion, the function
 #' applies a parsimony rule that favors the underreported Poisson model when its
@@ -56,9 +57,19 @@
 #'   This enables simultaneous fitting of the Poisson, zero-inflated Poisson,
 #'   and negative binomial models across multiple workers.
 #'   If `FALSE`, the models are fitted sequentially.
+#' @param models Character vector specifying the models to fit.
+#'   Allowed values are \code{"poisson"}, \code{"zip"}, and
+#'   \code{"negbinom"}. Defaults to all three models.
+#' @param compute_criteria Logical; defaults to \code{TRUE}.
+#'   Whether to compute DIC, WAIC, and PSIS-LOO for the models
+#'   specified by \code{models} and select a preferred model under
+#'   each criterion using \code{thresh}. If \code{FALSE}, model
+#'   fitting proceeds without criterion computation or model
+#'   selection; pointwise log-likelihood draws are not retained,
+#'   and criterion tables and preferred-model fields are \code{NULL}.
 #' @return A named list with the following components:
 #' \describe{
-#'   \item{models}{A list of the three fitted model objects (class \code{rjags}).}
+#'   \item{models}{A named list of the selected fitted model objects (class \code{rjags}).}
 #'   \item{dics}{A named numeric vector of DIC values for each model.}
 #'   \item{waics}{A named numeric vector of WAIC values for each model.}
 #'   \item{loos}{A named numeric vector of LOO values for each model.}
@@ -82,8 +93,21 @@ urc_mcmc <- function(x,
                      inits = NULL,
                      parallel = FALSE,
                      quiet = TRUE,
+                     models = c("poisson", "zip", "negbinom"),
+                     compute_criteria = TRUE,
                      ...) {
   # ---Input Validation ---
+  available_models <- c("poisson", "zip", "negbinom")
+  if (!is.character(models) || !length(models) || anyNA(models) ||
+      anyDuplicated(models) || any(!models %in% available_models)) {
+    stop("'models' must contain distinct names from 'poisson', 'zip', and 'negbinom'.")
+  }
+  if (!is.logical(compute_criteria) || length(compute_criteria) != 1L ||
+      is.na(compute_criteria)) {
+    stop("'compute_criteria' must be TRUE or FALSE.")
+  }
+  selected_models <- models
+  selected_indices <- match(selected_models, available_models)
   prepared <- prepare_validation_data(x, two_sample = FALSE)
 
   # Check parallel plan
@@ -92,7 +116,7 @@ urc_mcmc <- function(x,
   }
 
   # ---Setup Paths and Parameters ---
-  model_filenames <- c("underreported_poisson.jags", "underreported_zip.jags", "underreported_nb.jags")
+  model_filenames <- c("underreported_poisson.jags", "underreported_zip.jags", "underreported_nb.jags")[selected_indices]
   model_paths <- purrr::map_chr(model_filenames, ~ {
     path <- system.file("jags", .x, package = "BUCM")
     if (path == "") stop(paste("JAGS file not found:", .x))
@@ -103,7 +127,10 @@ urc_mcmc <- function(x,
     c("mu", "lambda", "p", "loglik"),
     c("lambda", "p", "pi", "loglik"),
     c("lambda", "c", "p", "loglik")
-  )
+  )[selected_indices]
+  if (!compute_criteria) {
+    model_params <- lapply(model_params, setdiff, y = "loglik")
+  }
 
   # ---Internal Fit Function ---
   fit_model <- function(file_path, parameters) {
@@ -134,16 +161,17 @@ urc_mcmc <- function(x,
       n.chains = n_chains,
       n.iter = n_iter,
       n.burnin = n_burnin,
+      inits = inits,
       jags.seed = seed,
       quiet = quiet,
-      DIC = TRUE
+      DIC = compute_criteria
     )
 
     # Merges user ... into defaults; user choices override defaults
     final_args <- utils::modifyList(jags_args, list(...))
 
     fit <- do.call(R2jags::jags, final_args)
-    check_loglik_columns(fit, prepared$n_scored)
+    if (compute_criteria) check_loglik_columns(fit, prepared$n_scored)
     fit
   }
 
@@ -161,8 +189,15 @@ urc_mcmc <- function(x,
     model_outputs <- purrr::map2(model_paths, model_params, fit_model)
   }
 
-  model_names <- c("poisson", "zip", "negbinom")
+  model_names <- selected_models
   models <- rlang::set_names(model_outputs, model_names)
+
+  if (!compute_criteria) {
+    return(list(
+      models = models, dics = NULL, waics = NULL, loos = NULL,
+      dic_best = NULL, waic_best = NULL, loo_best = NULL
+    ))
+  }
 
   # --- Metrics and Selection ---
   dics <- data.frame(
