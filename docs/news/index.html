@@ -54,7 +54,8 @@
     <div class="section level2">
 <h2 class="page-header" data-toc-text="development version" id="bucm-development-version">BUCM (development version)<a class="anchor" aria-label="anchor" href="#bucm-development-version"></a></h2>
 <ul><li>Negative binomial models now use dispersion <code>c</code> with variance <code>mu + c * mu^2</code>, matching the manuscript. The JAGS and R size parameter is <code>1 / c</code>; two-sample models use the corresponding <code>c1</code> and <code>c2</code>. Priors are placed directly on these dispersion parameters.</li>
-<li>The negative binomial data generator uses the same dispersion convention. Earlier versions treated <code>c</code> as the size parameter. NB fits, simulations, and model comparisons involving an NB candidate must be rerun under the new convention.</li>
+<li>
+<code><a href="../reference/urc_mcmc.html">urc_mcmc()</a></code> and <code><a href="../reference/urc_two_mcmc.html">urc_two_mcmc()</a></code> now omit absent validation data, including validation pairs with both counts set to <code>NA</code>, from the JAGS model and WAIC/PSIS-LOO scoring. No placeholder validation records are created.</li>
 </ul></div>
   </div>
 
@@ -66,7 +67,7 @@
 
 
       <footer><div class="copyright">
-  <p></p><p>Developed by Theophilus Anim Bediako.</p>
+  <p></p><p>Developed by Theophilus Anim Bediako, Jamie L. Roberman, Jackson Barth, James D. Stamey.</p>
 </div>
 
 <div class="pkgdown">
